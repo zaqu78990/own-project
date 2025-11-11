@@ -1,0 +1,232 @@
+/* Общие сбросы и настройки */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    height: 100%;
+    font-family: Arial, sans-serif;
+    color: white; /* Устанавливаем белый цвет текста по умолчанию */
+}
+
+/* 1. Контейнер Hero Section (Фон и наложение) */
+.hero-container {
+    height: 100vh;
+    width: 100%;
+    /* Замените URL на ваше фоновое изображение */
+    background: url('https://img.ixbt.site/live/topics/preview/00/12/31/69/5cf5da1bca.png') no-repeat center center/cover;
+    position: relative;
+    /* Создаем градиент для эффекта "дымки" слева и полупрозрачности */
+    /* Используем два градиента для создания эффекта затемнения только слева */
+    background-image: linear-gradient(to right, rgba(0, 0, 0, 0.5) 35%, rgba(0, 0, 0, 0) 65%), 
+                      url('https://img.ixbt.site/live/topics/preview/00/12/31/69/5cf5da1bca.png');
+    background-size: cover;
+    background-position: center center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 30px 50px;
+    overflow: hidden; /* Скрываем все, что выходит за границы */
+}
+
+/* 2. Навигационная панель (Header) */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logo i {
+    margin-right: 10px;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+}
+
+.explore-btn {
+    background: none;
+    border: 1px solid white;
+    color: white;
+    padding: 8px 20px;
+    margin-right: 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+.explore-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid white;
+}
+
+/* 3. Основной контент */
+.content-wrapper {
+    flex-grow: 1; /* Позволяет контенту занять свободное пространство */
+    display: flex;
+    align-items: center; /* Выравнивание по центру по вертикали */
+}
+
+.main-content {
+    width: 50%; /* Занимает примерно половину ширины */
+    padding-bottom: 100px; /* Смещаем контент чуть выше центра */
+    z-index: 5;
+}
+
+.main-content h1 {
+    font-size: 80px;
+    font-weight: 300; /* Более тонкий шрифт */
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.main-content p {
+    font-size: 16px;
+    line-height: 1.5;
+    width: 70%;
+    margin-bottom: 30px;
+    color: #ccc;
+}
+
+/* Поле поиска */
+.search-box {
+    display: flex;
+    border: 1px solid white;
+    width: 300px; /* Примерная ширина */
+    border-radius: 25px;
+    overflow: hidden;
+}
+
+.search-box input {
+    flex-grow: 1;
+    background: none;
+    border: none;
+    padding: 10px 20px;
+    color: white;
+    outline: none;
+    font-size: 16px;
+}
+
+.search-box input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.search-box button {
+    background: none;
+    border: none;
+    color: white;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+/* 4. Галерея миниатюр */
+.thumbnail-gallery {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding-top: 20px;
+    z-index: 10;
+}
+
+.thumbnails {
+    display: flex;
+    gap: 10px;
+    margin: 0 10px;
+}
+
+.thumbnails img {
+    width: 90px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 5px;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: all 0.3s;
+    border: 3px solid transparent;
+}
+
+.thumbnails img.active {
+    opacity: 1;
+    border-color: white;
+    transform: scale(1.1);
+}
+
+.arrow-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 5px;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+}
+
+.arrow-btn:hover {
+    opacity: 1;
+}
+
+/* Добавьте медиа-запросы для адаптивности, если необходимо */
+/* Например, для маленьких экранов */
+@media (max-width: 768px) {
+    .hero-container {
+        padding: 20px;
+        /* Уменьшаем градиент для лучшей видимости на мобильных */
+        background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 30%, rgba(0, 0, 0, 0.1) 60%), 
+                          url('path/to/your/image.jpg');
+    }
+
+    .main-content {
+        width: 100%;
+        padding-bottom: 50px;
+        text-align: center;
+    }
+
+    .main-content h1 {
+        font-size: 50px;
+    }
+
+    .main-content p {
+        width: 90%;
+        margin: 0 auto 20px auto;
+    }
+
+    .search-box {
+        width: 90%;
+        margin: 0 auto;
+    }
+
+    .header {
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .nav-right {
+        margin-top: 10px;
+    }
+
+    .thumbnail-gallery {
+        overflow-x: auto;
+        padding-bottom: 10px;
+    }
+}

@@ -1,0 +1,277 @@
+/* services_unique.css */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body, html {
+    background-color: #1a1a1a;
+    color: white;
+    min-height: 100vh;
+}
+
+/* Общие стили для Навигации (Скопированы из предыдущего ответа) */
+.top-nav {
+    display: flex;
+    justify-content: flex-start;
+    padding: 20px 50px;
+    background-color: rgba(0, 0, 0, 0.2); 
+    z-index: 10;
+}
+.top-nav ul { list-style: none; display: flex; }
+.top-nav ul li a { color: white; text-decoration: none; margin-right: 30px; opacity: 0.8; }
+.top-nav ul li a.active { opacity: 1; color: #00bcd4; }
+
+
+/* --- АДАПТИВНАЯ СЕТКА --- */
+
+.services-grid-wrapper {
+    padding: 50px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.grid-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.grid-header h1 {
+    font-size: 50px;
+    font-weight: 300;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.grid-header p {
+    color: #ccc;
+}
+
+.services-grid {
+    display: grid;
+    /* Определяем 4 столбца с адаптивной шириной */
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: auto;
+    gap: 20px;
+}
+
+.service-module {
+    padding: 25px;
+    background-color: #262626; /* Основной цвет блока */
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* 1. Настройка размеров модулей по умолчанию (для десктопа) */
+
+/* Главный визуальный блок (Занимает 2 столбца) */
+.main-visual {
+    grid-column: span 2;
+    padding: 0; /* Убираем внутренний отступ для изображения */
+    height: 400px;
+    position: relative;
+}
+
+.main-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.visual-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0));
+}
+
+/* Описание (Занимает 2 столбца и 2 строки) */
+.description-box {
+    grid-column: span 2;
+    grid-row: span 2;
+    background-color: #111; /* Более темный цвет для контраста */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.description-box h2 {
+    font-size: 40px;
+    font-weight: 300;
+    color: #00bcd4; /* Акцентный цвет */
+    margin-bottom: 20px;
+}
+
+.description-box p {
+    color: #ccc;
+    line-height: 1.6;
+}
+
+.description-box .feature-item {
+    display: flex;
+    align-items: center;
+    margin-top: 15px;
+}
+.description-box .feature-item i {
+    color: #00bcd4;
+    margin-right: 10px;
+}
+
+/* Блок статистики (Маленький, остается 1 столбцом) */
+.stat-box {
+    text-align: center;
+}
+.stat-box i {
+    font-size: 30px;
+    color: #fff;
+    margin-bottom: 10px;
+}
+.stat-box .stat-value {
+    font-size: 60px;
+    font-weight: bold;
+    color: #fff;
+    line-height: 1;
+}
+.stat-box span {
+    font-size: 14px;
+    color: #ccc;
+    display: block;
+}
+
+/* Акцентный голубой блок (Остается 1 столбцом) */
+.accent-box.blue-bg {
+    background-color: #00bcd4;
+    color: #1a1a1a;
+}
+.accent-box.blue-bg i {
+    color: #1a1a1a;
+}
+.accent-box.blue-bg a {
+    color: #1a1a1a;
+    font-weight: bold;
+    text-decoration: none;
+    display: block;
+    margin-top: 10px;
+}
+
+/* Карточка с фоном (Остается 1 столбцом) */
+.image-card {
+    padding: 0;
+    height: 250px;
+    position: relative;
+}
+.image-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.card-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 10px;
+}
+.card-caption h4 {
+    font-size: 16px;
+    font-weight: 300;
+}
+
+/* Блок с белой машиной (Размещается под stat-box) */
+.white-car-box {
+    grid-column: 4 / 5;
+    grid-row: 2 / 3;
+    text-align: center;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.white-car-box img {
+    width: 100%;
+    max-height: 150px;
+    object-fit: contain;
+}
+.white-car-box .stat-label {
+    font-size: 40px;
+    font-weight: bold;
+    color: #fff;
+    margin-top: 10px;
+    line-height: 1;
+}
+.white-car-box .stat-unit {
+    font-size: 12px;
+    color: #999;
+}
+
+
+/* --- АДАПТИВНОСТЬ (Медиазапросы) --- */
+
+/* Планшеты: 3 столбца */
+@media (max-width: 1024px) {
+    .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* Главный визуальный блок занимает всю ширину */
+    .main-visual {
+        grid-column: 1 / -1; /* Занимает все 3 столбца */
+        height: 350px;
+    }
+
+    /* Описание теперь занимает 2 столбца */
+    .description-box {
+        grid-column: span 2;
+        grid-row: auto; /* Снимаем ограничение по строкам */
+    }
+
+    /* Stat box, Accent box, Image card и White car box остаются 1 столбцом */
+    .stat-box, .accent-box, .image-card, .white-car-box {
+        grid-column: span 1;
+        height: 250px;
+    }
+}
+
+/* Мобильные: 1 столбец */
+@media (max-width: 600px) {
+    .services-grid-wrapper {
+        padding: 20px;
+    }
+    .services-grid {
+        grid-template-columns: 1fr; /* Один столбец */
+        gap: 15px;
+    }
+
+    .grid-header h1 {
+        font-size: 36px;
+    }
+
+    /* Все блоки теперь занимают всю ширину */
+    .service-module {
+        grid-column: 1 / -1; 
+        height: auto;
+    }
+
+    .main-visual {
+        height: 250px;
+    }
+
+    .stat-box .stat-value {
+        font-size: 40px;
+    }
+    
+    /* Дополнительные стили для мобильного отображения */
+    .description-box h2 {
+        font-size: 30px;
+    }
+}

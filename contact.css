@@ -1,0 +1,290 @@
+/* registration_style.css */
+
+/* Общие сбросы и настройки */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body, html {
+    height: 100%;
+    overflow: hidden; /* Чтобы не было полос прокрутки */
+}
+
+/* 1. Главный экран (Фон) */
+.main-screen {
+    height: 100vh;
+    width: 100%;
+    /* Замените URL на ваше фоновое изображение (sddefault.jpg) */
+    background: url('https://img.freepik.com/free-photo/beautiful-shot-sea-waves-near-rocks-cloudy-sky-sunset_181624-2974.jpg?semt=ais_hybrid&w=740&q=80') no-repeat center center/cover;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    color: white;
+}
+
+/* 2. Верхняя навигация */
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background-color: rgba(0, 0, 0, 0.1); /* Легкий полупрозрачный фон */
+    z-index: 10;
+}
+
+.top-nav ul {
+    list-style: none;
+    display: flex;
+}
+
+.top-nav ul li a {
+    color: white;
+    text-decoration: none;
+    margin-right: 30px;
+    font-size: 16px;
+    opacity: 0.8;
+    transition: opacity 0.3s;
+}
+
+.top-nav ul li a:hover {
+    opacity: 1;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+    padding: 5px 15px;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.search-bar input {
+    background: none;
+    border: none;
+    outline: none;
+    color: white;
+    padding: 3px 5px;
+    font-size: 14px;
+    width: 150px;
+}
+
+.search-bar input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.search-bar i {
+    color: white;
+    cursor: pointer;
+}
+
+/* 3. Основная область контента (Гибкая компоновка) */
+.content-area {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    padding: 0 50px;
+    gap: 50px;
+}
+
+/* 4. Левая панель (Приветствие) */
+.left-panel {
+    width: 50%;
+    z-index: 5;
+    padding-left: 50px;
+}
+
+.left-panel .logo {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 50px;
+    display: flex;
+    align-items: center;
+}
+
+.left-panel .logo img {
+    width: 30px;
+    margin-right: 10px;
+}
+
+.welcome-text h2 {
+    font-size: 50px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: #fff;
+}
+
+.welcome-text h3 {
+    font-size: 30px;
+    font-weight: 300;
+    color: #ff5577; /* Розовый цвет для контраста */
+    margin-bottom: 20px;
+}
+
+.welcome-text p {
+    font-size: 16px;
+    line-height: 1.6;
+    width: 70%;
+    margin-bottom: 40px;
+    color: #ccc;
+}
+
+.social-icons a {
+    color: white;
+    font-size: 20px;
+    margin-right: 20px;
+    opacity: 0.8;
+    transition: opacity 0.3s;
+}
+
+.social-icons a:hover {
+    opacity: 1;
+}
+
+/* 5. Правая панель (Форма регистрации) */
+.right-panel {
+    width: 50%;
+    display: flex;
+    justify-content: flex-end; /* Выравнивание формы по правому краю */
+    z-index: 5;
+}
+
+.form-container {
+    background-color: rgba(0, 0, 0, 0.3); /* Полупрозрачный фон */
+    backdrop-filter: blur(10px); /* Эффект "запотевшего стекла" */
+    padding: 40px 50px;
+    border-radius: 10px;
+    width: 400px; /* Фиксированная ширина, как на скриншоте */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.form-container h2 {
+    font-size: 36px;
+    font-weight: 300;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* Поля ввода */
+.input-group {
+    position: relative;
+    margin-bottom: 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.5); /* Нижняя линия, как на фото */
+}
+
+.input-group input {
+    width: 100%;
+    background: none;
+    border: none;
+    outline: none;
+    color: white;
+    padding: 10px 30px 10px 0;
+    font-size: 16px;
+}
+
+.input-group input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.input-group .icon {
+    position: absolute;
+    right: 0;
+    top: 10px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Опции формы */
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+.forgot-password {
+    color: #ff5577; /* Розовый цвет */
+    text-decoration: none;
+}
+
+/* Стиль кнопки Sign In */
+.sign-in-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background-color: #ff5577; /* Яркий розово-красный */
+    color: white;
+    font-size: 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.sign-in-btn:hover {
+    background-color: #e54c6a;
+}
+
+.no-account {
+    text-align: center;
+    font-size: 14px;
+}
+
+.no-account a {
+    color: #ff5577;
+    text-decoration: none;
+}
+
+/* Стилизация кастомного чекбокса (показано на фото) */
+.checkbox-container {
+    display: block;
+    position: relative;
+    padding-left: 25px;
+    margin-bottom: 0;
+    cursor: pointer;
+    font-size: 14px;
+    user-select: none;
+}
+
+.checkbox-container input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.checkmark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 15px;
+    width: 15px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+}
+
+.checkbox-container input:checked ~ .checkmark {
+    background-color: #ff5577;
+}
+
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+
+.checkbox-container input:checked ~ .checkmark:after {
+    display: block;
+    left: 5px;
+    top: 2px;
+    width: 3px;
+    height: 8px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
